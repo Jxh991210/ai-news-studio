@@ -129,13 +129,42 @@ def create_entity(type_name: str, properties: dict, graph_path: str, entity_id: 
 
 
 def get_entity(entity_id: str, graph_path: str) -> Optional[dict]:
-    """根据 ID 获取实体"""
+    """根据 ID 获取实体（时间转换为本地时区显示）"""
     entities, _ = load_graph(graph_path)
-    return entities.get(entity_id)
+    entity = entities.get(entity_id)
+    if not entity:
+        return None
+
+    # 转换时间为本地时区
+    local_entity = entity.copy()
+
+    # 转换 created 时间
+    if "created" in local_entity:
+        utc_dt = datetime.fromisoformat(local_entity["created"].replace("Z", "+00:00"))
+        local_dt = utc_dt.astimezone()
+        local_entity["created"] = local_dt.isoformat()
+
+    # 转换 updated 时间
+    if "updated" in local_entity:
+        utc_dt = datetime.fromisoformat(local_entity["updated"].replace("Z", "+00:00"))
+        local_dt = utc_dt.astimezone()
+        local_entity["updated"] = local_dt.isoformat()
+
+    # 转换 properties 中的 timestamp（如 DevelopmentEvent 类型）
+    if "properties" in local_entity and "timestamp" in local_entity["properties"]:
+        try:
+            ts_str = local_entity["properties"]["timestamp"]
+            utc_dt = datetime.fromisoformat(ts_str.replace("Z", "+00:00"))
+            local_dt = utc_dt.astimezone()
+            local_entity["properties"]["timestamp"] = local_dt.isoformat()
+        except Exception:
+            pass
+
+    return local_entity
 
 
 def query_entities(type_name: str, where: dict, graph_path: str) -> list:
-    """按类型和属性查询实体"""
+    """按类型和属性查询实体（时间转换为本地时区显示）"""
     entities, _ = load_graph(graph_path)
     results = []
 
@@ -150,17 +179,74 @@ def query_entities(type_name: str, where: dict, graph_path: str) -> list:
                 break
 
         if match:
-            results.append(entity)
+            # 转换时间为本地时区
+            local_entity = entity.copy()
+
+            # 转换 created 时间
+            if "created" in local_entity:
+                utc_dt = datetime.fromisoformat(local_entity["created"].replace("Z", "+00:00"))
+                local_dt = utc_dt.astimezone()
+                local_entity["created"] = local_dt.isoformat()
+
+            # 转换 updated 时间
+            if "updated" in local_entity:
+                utc_dt = datetime.fromisoformat(local_entity["updated"].replace("Z", "+00:00"))
+                local_dt = utc_dt.astimezone()
+                local_entity["updated"] = local_dt.isoformat()
+
+            # 转换 properties 中的 timestamp（如 DevelopmentEvent 类型）
+            if "properties" in local_entity and "timestamp" in local_entity["properties"]:
+                try:
+                    ts_str = local_entity["properties"]["timestamp"]
+                    utc_dt = datetime.fromisoformat(ts_str.replace("Z", "+00:00"))
+                    local_dt = utc_dt.astimezone()
+                    local_entity["properties"]["timestamp"] = local_dt.isoformat()
+                except Exception:
+                    pass
+
+            results.append(local_entity)
 
     return results
 
 
 def list_entities(type_name: str, graph_path: str) -> list:
-    """列出某类型的所有实体"""
+    """列出某类型的所有实体（时间转换为本地时区显示）"""
     entities, _ = load_graph(graph_path)
-    if type_name:
-        return [e for e in entities.values() if e["type"] == type_name]
-    return list(entities.values())
+
+    # 转换时间为本地时区
+    local_entities = []
+    for entity in entities.values():
+        if type_name and entity["type"] != type_name:
+            continue
+
+        # 复制实体以避免修改原数据
+        local_entity = entity.copy()
+
+        # 转换 created 时间
+        if "created" in local_entity:
+            utc_dt = datetime.fromisoformat(local_entity["created"].replace("Z", "+00:00"))
+            local_dt = utc_dt.astimezone()
+            local_entity["created"] = local_dt.isoformat()
+
+        # 转换 updated 时间
+        if "updated" in local_entity:
+            utc_dt = datetime.fromisoformat(local_entity["updated"].replace("Z", "+00:00"))
+            local_dt = utc_dt.astimezone()
+            local_entity["updated"] = local_dt.isoformat()
+
+        # 转换 properties 中的 timestamp（如 DevelopmentEvent 类型）
+        if "properties" in local_entity and "timestamp" in local_entity["properties"]:
+            try:
+                ts_str = local_entity["properties"]["timestamp"]
+                utc_dt = datetime.fromisoformat(ts_str.replace("Z", "+00:00"))
+                local_dt = utc_dt.astimezone()
+                local_entity["properties"]["timestamp"] = local_dt.isoformat()
+            except Exception:
+                pass
+
+        local_entities.append(local_entity)
+
+    return local_entities
 
 
 def update_entity(entity_id: str, properties: dict, graph_path: str) -> Optional[dict]:

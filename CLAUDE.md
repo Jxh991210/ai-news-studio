@@ -1,5 +1,24 @@
 # AI News Studio 项目工作协议
 
+## 🔴 必须执行的第一个操作（每次对话开始时）
+
+在做任何其他事情之前，立即按顺序执行以下操作：
+
+1. **查询当前知识图谱状态**：
+   ```bash
+   python3 script/ontology.py list --type Task
+   python3 script/ontology.py list --type PythonModule
+   python3 script/ontology.py list --type Document
+   python3 script/ontology.py list --type DevelopmentEvent
+   ```
+
+2. **验证图谱一致性**：
+   ```bash
+   python3 script/ontology.py validate
+   ```
+
+3. **只有完成以上步骤后，才能回应用户的需求！**
+
 ## 核心原则
 **每次开发操作都必须更新 Ontology 知识图谱！**
 
