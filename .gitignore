@@ -1,0 +1,81 @@
+# 配置文件
+config.yaml
+config.local.yaml
+*.env
+.env.*
+!*.env.example
+
+# 临时文件
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# 输出文件
+output/
+*.mp4
+*.mp3
+*.wav
+*.flv
+*.avi
+
+# 日志文件
+*.log
+logs/
+
+# Python 相关
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# 虚拟环境
+.venv
+.venv1
+env/
+ENV/
+
+# IDE 文件
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS 文件
+.DS_Store
+Thumbs.db
+
+# Node 相关
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 知识图谱数据（长期记忆除外）
+memory/ontology/graph.jsonl
+!memory/ontology/schema.yaml
+!memory/长期记忆.md
+
+# 可视化输出
+ontology_visualization.html
+
+# SearXNG
+searxng-*.log

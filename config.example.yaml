@@ -1,0 +1,39 @@
+# 热点内容生产线配置
+searxng:
+  endpoint: http://127.0.0.1:8080 # 本地SearXNG地址
+  timeout: 30
+
+llm:
+  provider: doubao # 支持doubao/gpt/ Claude
+  api_key: "your-api-key"
+  endpoint: "https://ark.cn-beijing.volces.com/api/v3" # 豆包兼容OpenAPI的端点
+  model: "Doubao-Seed-2.0-pro"
+
+tts:
+  provider: edge_free # 默认用微软免费TTS，不需要API密钥/付费，可选 volcengine/elevenlabs
+  free_voice: "zh-CN-XiaoxiaoNeural" # 免费音色可选，详见tts.py说明
+  # api_key: "付费TTS密钥（不用免费版才需要填）"
+  # voice_id: "付费TTS音色ID"
+
+material:
+  provider: pexels # 素材来源，Pexels API完全免费，注册即可获取密钥
+  api_key: "your-api-key"
+  # 暂时没有密钥可先用本地视频图片素材，放在local_material目录即可
+
+platforms:
+  # Cookie获取方法：浏览器登录对应平台 → F12开发者工具 → 网络 → 任意请求 → 复制请求头中的Cookie
+  douyin:
+    cookie: "抖音Cookie（可选，自动发布才需要）"
+  kuaishou:
+    cookie: "快手Cookie（可选，自动发布才需要）"
+  xiaohongshu:
+    cookie: "小红书Cookie（可选，自动发布才需要）"
+
+subscribe:
+  keywords: ["科技", "财经", "娱乐", "体育"] # 订阅的热点领域
+  exclude_keywords: ["广告", "推广"] # 排除关键词
+
+output:
+  video_length: 60 # 视频长度，单位秒
+  save_path: "./output" # 生成文件保存路径
+  auto_publish: false # 是否自动发布

@@ -1,0 +1,174 @@
+name: AI News Studio Knowledge Graph
+description: AI 热点内容全自动生产线知识图谱
+types:
+  PythonModule:
+    label: Python 模块
+    required:
+    - name
+    properties:
+      name: 模块名称
+      file: 文件路径
+      description: 功能描述
+  PythonEntity:
+    label: Python 实体
+    required:
+    - name
+    - type
+    properties:
+      name: 实体名称
+      type: 实体类型（class/function）
+      module: 所属模块
+      description: 功能描述
+  Document:
+    label: 文档
+    required:
+    - name
+    - type
+    properties:
+      name: 文档名称
+      type: 文档类型（requirements/readme/config）
+      path: 文件路径
+  Task:
+    label: 任务
+    required:
+    - name
+    - status
+    properties:
+      name: 任务名称
+      description: 任务描述
+      status: 状态（pending/in_progress/completed）
+      priority: 优先级（high/medium/low）
+  Hotspot:
+    label: 热点
+    required:
+    - title
+    - source
+    properties:
+      title: 热点标题
+      hot_value: 热度值
+      url: 来源链接
+      content: 内容摘要
+      source: 来源平台
+  Script:
+    label: 口播文案
+    required:
+    - content
+    - length
+    properties:
+      content: 文案内容
+      length: 时长（秒）
+      style: 风格（新闻播报/搞笑吐槽/干货科普）
+  Audio:
+    label: 音频
+    required:
+    - path
+    - duration
+    properties:
+      path: 文件路径
+      duration: 时长（秒）
+      voice: 音色
+      provider: 供应商
+  Video:
+    label: 视频
+    required:
+    - path
+    - duration
+    properties:
+      path: 文件路径
+      duration: 时长（秒）
+      resolution: 分辨率
+      format: 格式
+  Config:
+    label: 配置
+    required:
+    - name
+    - section
+    properties:
+      name: 配置项
+      section: 配置部分
+      value: 配置值
+      description: 配置说明
+  DevelopmentEvent:
+    label: 开发事件
+    required:
+    - name
+    - type
+    - timestamp
+    properties:
+      name: 事件名称
+      type: 事件类型（commit/test/deploy/debug）
+      timestamp: 发生时间
+      description: 事件描述
+      actor: 执行人
+      result: 结果（success/failure/partial）
+      duration: 持续时间（秒）
+  CodeChange:
+    label: 代码变更
+    required:
+    - file
+    - type
+    - commit
+    properties:
+      file: 文件路径
+      type: 变更类型（add/modify/delete/rename）
+      commit: 提交 ID
+      lines_added: 新增行数
+      lines_deleted: 删除行数
+  GitCommit:
+    label: Git 提交
+    required:
+    - hash
+    - author
+    - timestamp
+    properties:
+      hash: 提交哈希
+      author: 作者
+      timestamp: 提交时间
+      message: 提交信息
+      branch: 分支
+  TestResult:
+    label: 测试结果
+    required:
+    - name
+    - type
+    - status
+    properties:
+      name: 测试名称
+      type: 测试类型（unit/integration/e2e）
+      status: 状态（passed/failed/skipped）
+      duration: 执行时间
+      error: 错误信息
+relations:
+  imports:
+    label: 导入
+    description: 模块间的导入关系
+  contains:
+    label: 包含
+    description: 模块包含实体
+  modifies:
+    label: 修改
+    description: 任务修改代码
+  updates:
+    label: 更新
+    description: 代码更新文档
+  generates:
+    label: 生成
+    description: 生产流程关系
+  uses:
+    label: 使用
+    description: 使用配置
+  causes:
+    label: 导致
+    description: 事件之间的因果关系
+  includes:
+    label: 包含
+    description: 提交包含的代码变更
+  affects:
+    label: 影响
+    description: 代码变更影响的实体
+  tests:
+    label: 测试
+    description: 测试覆盖的代码范围
+  commits:
+    label: 提交
+    description: 任务相关的提交
